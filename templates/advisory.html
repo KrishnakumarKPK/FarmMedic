@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+
+{% block title %}Farming Advisory - FarmMedic{% endblock %}
+
+{% block content %}
+<section class="advisory-section">
+    <div class="container">
+        <div class="advisory-header">
+            <h1 class="page-title">
+                <i class="bi bi-lightbulb-fill"></i> {{ translations.get('advisory_title', 'Farming Advisory') }}
+            </h1>
+            <p class="page-subtitle">{{ translations.get('advisory_subtitle', 'Expert tips and best practices for crop management') }}</p>
+        </div>
+
+        <div class="advisory-tabs">
+            <button class="tab-btn active" data-tab="irrigation">
+                <i class="bi bi-droplet-fill"></i> {{ translations.get('irrigation_tab', 'Irrigation') }}
+            </button>
+            <button class="tab-btn" data-tab="fertilizer">
+                <i class="bi bi-flower1"></i> {{ translations.get('fertilizer_tab', 'Fertilizers') }}
+            </button>
+            <button class="tab-btn" data-tab="prevention">
+                <i class="bi bi-shield-check"></i> {{ translations.get('prevention_tab', 'Prevention') }}
+            </button>
+            <button class="tab-btn" data-tab="seasonal">
+                <i class="bi bi-calendar-week"></i> {{ translations.get('seasonal_tab', 'Seasonal Tips') }}
+            </button>
+        </div>
+
+        <!-- Irrigation Tab -->
+        <div class="tab-content active" id="irrigation">
+            <div class="advisory-grid">
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_best', 'Best Practice') }}</div>
+                    <h3>{{ translations.get('watering_title', 'Proper Watering Schedule') }}</h3>
+                    <p>{{ translations.get('watering_desc', 'Water your plants...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('watering_tip1', 'Morning watering is ideal to prevent fungal diseases') }}</li>
+                        <li>{{ translations.get('watering_tip2', 'Water the soil, not the leaves') }}</li>
+                        <li>{{ translations.get('watering_tip3', 'Check soil moisture before watering') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_technique', 'Technique') }}</div>
+                    <h3>{{ translations.get('drip_title', 'Drip Irrigation Benefits') }}</h3>
+                    <p>{{ translations.get('drip_desc', 'Drip irrigation is...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('drip_tip1', 'Reduces water wastage by 50%') }}</li>
+                        <li>{{ translations.get('drip_tip2', 'Improves crop yield') }}</li>
+                        <li>{{ translations.get('drip_tip3', 'Reduces disease spread') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_important', 'Important') }}</div>
+                    <h3>{{ translations.get('water_quality_title', 'Water Quality') }}</h3>
+                    <p>{{ translations.get('water_quality_desc', 'Use clean water...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('water_tip1', 'Test water pH regularly') }}</li>
+                        <li>{{ translations.get('water_tip2', 'Remove silt and debris') }}</li>
+                        <li>{{ translations.get('water_tip3', 'Use rainwater when possible') }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fertilizer Tab -->
+        <div class="tab-content" id="fertilizer">
+            <div class="advisory-grid">
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_guide', 'Guide') }}</div>
+                    <h3>{{ translations.get('nitrogen_title', 'Nitrogen (N) Application') }}</h3>
+                    <p>{{ translations.get('nitrogen_desc', 'Nitrogen promotes...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('nitrogen_tip1', 'Apply when plants are 4-6 weeks old') }}</li>
+                        <li>{{ translations.get('nitrogen_tip2', 'Use organic compost or chemical fertilizers') }}</li>
+                        <li>{{ translations.get('nitrogen_tip3', 'Avoid excess nitrogen to prevent leaf burn') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_guide', 'Guide') }}</div>
+                    <h3>{{ translations.get('phosphorus_title', 'Phosphorus (P) Application') }}</h3>
+                    <p>{{ translations.get('phosphorus_desc', 'Phosphorus strengthens...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('phosphorus_tip1', 'Apply during flowering stage') }}</li>
+                        <li>{{ translations.get('phosphorus_tip2', 'Improves fruit quality and size') }}</li>
+                        <li>{{ translations.get('phosphorus_tip3', 'Enhances disease resistance') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_guide', 'Guide') }}</div>
+                    <h3>{{ translations.get('potassium_title', 'Potassium (K) Application') }}</h3>
+                    <p>{{ translations.get('potassium_desc', 'Potassium improves...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('potassium_tip1', 'Apply throughout growing season') }}</li>
+                        <li>{{ translations.get('potassium_tip2', 'Increases shelf life of fruits') }}</li>
+                        <li>{{ translations.get('potassium_tip3', 'Improves taste and nutrition') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_organic', 'Organic') }}</div>
+                    <h3>{{ translations.get('organic_title', 'Organic Fertilizers') }}</h3>
+                    <p>{{ translations.get('organic_desc', 'Use compost...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('organic_tip1', 'Improves soil structure') }}</li>
+                        <li>{{ translations.get('organic_tip2', 'Increases beneficial microbes') }}</li>
+                        <li>{{ translations.get('organic_tip3', 'More sustainable and cost-effective') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_technique', 'Technique') }}</div>
+                    <h3>{{ translations.get('foliar_title', 'Foliar Spray') }}</h3>
+                    <p>{{ translations.get('foliar_desc', 'Apply nutrients...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('foliar_tip1', 'Spray when fruits are developing') }}</li>
+                        <li>{{ translations.get('foliar_tip2', 'Use diluted solutions') }}</li>
+                        <li>{{ translations.get('foliar_tip3', 'Cover both sides of leaves') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_warning', 'Warning') }}</div>
+                    <h3>{{ translations.get('overfert_title', 'Over-fertilization') }}</h3>
+                    <p>{{ translations.get('overfert_desc', 'Excessive fertilizer...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('overfert_tip1', 'Follow package instructions carefully') }}</li>
+                        <li>{{ translations.get('overfert_tip2', 'Test soil before applying') }}</li>
+                        <li>{{ translations.get('overfert_tip3', 'Avoid fertilizing during drought') }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prevention Tab -->
+        <div class="tab-content" id="prevention">
+            <div class="advisory-grid">
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_essential', 'Essential') }}</div>
+                    <h3>{{ translations.get('rotation_title', 'Crop Rotation') }}</h3>
+                    <p>{{ translations.get('rotation_desc', 'Rotate crops...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('rotation_tip1', 'Alternate with legumes to fix nitrogen') }}</li>
+                        <li>{{ translations.get('rotation_tip2', 'Reduces pest and disease pressure') }}</li>
+                        <li>{{ translations.get('rotation_tip3', 'Improves soil fertility') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_essential', 'Essential') }}</div>
+                    <h3>{{ translations.get('hygiene_title', 'Hygiene & Sanitation') }}</h3>
+                    <p>{{ translations.get('hygiene_desc', 'Maintain clean...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('hygiene_tip1', 'Clean tools and equipment regularly') }}</li>
+                        <li>{{ translations.get('hygiene_tip2', 'Remove diseased plants immediately') }}</li>
+                        <li>{{ translations.get('hygiene_tip3', 'Wash hands before handling plants') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_prevention', 'Prevention') }}</div>
+                    <h3>{{ translations.get('spacing_title', 'Proper Spacing') }}</h3>
+                    <p>{{ translations.get('spacing_desc', 'Leave adequate...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('spacing_tip1', 'Reduces fungal diseases by 40%') }}</li>
+                        <li>{{ translations.get('spacing_tip2', 'Improves air ventilation') }}</li>
+                        <li>{{ translations.get('spacing_tip3', 'Better spraying coverage') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_protection', 'Protection') }}</div>
+                    <h3>{{ translations.get('seeds_title', 'Use Quality Seeds') }}</h3>
+                    <p>{{ translations.get('seeds_desc', 'Always use...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('seeds_tip1', 'Buy from registered dealers') }}</li>
+                        <li>{{ translations.get('seeds_tip2', 'Check expiry dates') }}</li>
+                        <li>{{ translations.get('seeds_tip3', 'Verify germination rates') }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Tab -->
+        <div class="tab-content" id="seasonal">
+            <div class="advisory-grid">
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_season', 'Season') }}</div>
+                    <h3>{{ translations.get('summer_title', 'Summer Tips') }}</h3>
+                    <p>{{ translations.get('summer_desc', 'Manage your crops...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('summer_tip1', 'Increase irrigation frequency') }}</li>
+                        <li>{{ translations.get('summer_tip2', 'Apply mulch to retain moisture') }}</li>
+                        <li>{{ translations.get('summer_tip3', 'Use shading techniques if needed') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_season', 'Season') }}</div>
+                    <h3>{{ translations.get('monsoon_title', 'Monsoon Tips') }}</h3>
+                    <p>{{ translations.get('monsoon_desc', 'Prepare for...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('monsoon_tip1', 'Ensure proper drainage') }}</li>
+                        <li>{{ translations.get('monsoon_tip2', 'Apply fungicides preventively') }}</li>
+                        <li>{{ translations.get('monsoon_tip3', 'Reduce nitrogen application') }}</li>
+                    </ul>
+                </div>
+
+                <div class="advisory-card">
+                    <div class="card-badge">{{ translations.get('badge_season', 'Season') }}</div>
+                    <h3>{{ translations.get('winter_title', 'Winter Tips') }}</h3>
+                    <p>{{ translations.get('winter_desc', 'Manage cold...') }}</p>
+                    <ul class="tips-list">
+                        <li>{{ translations.get('winter_tip1', 'Choose cold-resistant varieties') }}</li>
+                        <li>{{ translations.get('winter_tip2', 'Protect sensitive crops with mulch') }}</li>
+                        <li>{{ translations.get('winter_tip3', 'Reduce irrigation during frost') }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tabName = this.getAttribute('data-tab');
+            
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            this.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        });
+    });
+</script>
+{% endblock %}

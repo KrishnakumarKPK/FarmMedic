@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large model files
+*.keras
+*.h5
+*.pb
+*.onnx
+models/*.keras
+models/*.h5
+
+# Uploaded images
+uploadimages/*
+!uploadimages/.gitkeep
+
+# Environment files
+.env
+.env.local
+
+# Temporary files
+*.tmp

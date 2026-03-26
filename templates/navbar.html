@@ -1,0 +1,56 @@
+<nav class="navbar">
+    <div class="container">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <a href="/" class="brand-link">
+                    <i class="bi bi-leaf"></i>
+                    <span class="brand-name">FarmMedic</span>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+                    <i class="bi bi-house-fill"></i> Home
+                </a></li>
+                <li><a href="/scan" class="nav-link {% if request.endpoint == 'scan' %}active{% endif %}">
+                    <i class="bi bi-camera-fill"></i> Scan
+                </a></li>
+                <li><a href="/advisory" class="nav-link {% if request.endpoint == 'advisory' %}active{% endif %}">
+                    <i class="bi bi-lightbulb-fill"></i> Advisory
+                </a></li>
+            </ul>
+
+            <div class="nav-extras">
+                <div class="language-selector">
+                    <button class="language-btn" id="langBtn">
+                        <i class="bi bi-globe"></i>
+                        <span id="currentLang">
+                            {%- if current_lang == 'en' -%}EN
+                            {%- elif current_lang == 'hi' -%}हिन्दी
+                            {%- elif current_lang == 'ta' -%}தமிழ்
+                            {%- elif current_lang == 'te' -%}తెలుగు
+                            {%- elif current_lang == 'kn' -%}ಕನ್ನಡ
+                            {%- elif current_lang == 'ml' -%}മലയാളം
+                            {%- else -%}{{ current_lang.upper() }}
+                            {%- endif -%}
+                        </span>
+                    </button>
+                    <ul class="lang-dropdown" id="langDropdown">
+                        <li><a href="/set-language/en" class="lang-option">🇬🇧 English</a></li>
+                        <li><a href="/set-language/hi" class="lang-option">🇮🇳 हिन्दी</a></li>
+                        <li><a href="/set-language/ta" class="lang-option">🇮🇳 தமிழ்</a></li>
+                        <li><a href="/set-language/te" class="lang-option">🇮🇳 తెలుగు</a></li>
+                        <li><a href="/set-language/kn" class="lang-option">🇮🇳 ಕನ್ನಡ</a></li>
+                        <li><a href="/set-language/ml" class="lang-option">🇮🇳 മലയാളം</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

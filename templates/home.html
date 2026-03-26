@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - FarmMedic{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <i class="fas fa-leaf"></i> {{ translations.hero_title }}
+                </h1>
+                <p class="hero-subtitle">
+                    {{ translations.hero_subtitle }}
+                </p>
+                <div class="hero-buttons">
+                    <a href="/scan" class="btn btn-primary btn-lg">
+                        <i class="bi bi-camera-fill"></i> {{ translations.start_scanning }}
+                    </a>
+                    <a href="/advisory" class="btn btn-secondary btn-lg">
+                        <i class="bi bi-lightbulb-fill"></i> {{ translations.get_advice }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">{{ translations.why_choose }}</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>{{ translations.easy_to_use }}</h3>
+                <p>{{ translations.easy_desc }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>{{ translations.ai_powered }}</h3>
+                <p>{{ translations.ai_desc }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>{{ translations.accurate }}</h3>
+                <p>{{ translations.accurate_desc }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>{{ translations.history_track }}</h3>
+                <p>{{ translations.history_desc }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>{{ translations.expert }}</h3>
+                <p>{{ translations.expert_desc }}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>{{ translations.mobile }}</h3>
+                <p>{{ translations.mobile_desc }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">{{ translations.how_it_works }}</h2>
+        
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>{{ translations.capture }}</h3>
+                <p>{{ translations.capture_desc }}</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>{{ translations.upload }}</h3>
+                <p>{{ translations.upload_desc }}</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>{{ translations.analyze }}</h3>
+                <p>{{ translations.analyze_desc }}</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>{{ translations.get_solution }}</h3>
+                <p>{{ translations.solution_desc }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>{{ translations.ready_protect }}</h2>
+            <p>{{ translations.ready_desc }}</p>
+            <a href="/scan" class="btn btn-primary btn-lg">
+                <i class="bi bi-camera-fill"></i> {{ translations.scan_now }}
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

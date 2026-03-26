@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Scan Plant - FarmMedic{% endblock %}
+
+{% block content %}
+<section class="scan-section">
+    <div class="container">
+        <!-- Header -->
+        <div class="scan-header">
+            <h1 class="page-title">
+                <i class="bi bi-camera-fill"></i> {{ translations.upload_title }}
+            </h1>
+            <p class="page-subtitle">{{ translations.upload_label }}</p>
+        </div>
+
+        <div class="scan-content">
+            <!-- Main Upload Card -->
+            <div class="upload-card">
+                <form id="uploadForm" action="/predict" method="POST" enctype="multipart/form-data">
+                    <!-- File Input (Hidden) -->
+                    <input type="file" id="imageInput" name="image" accept="image/*" style="display: none;">
+
+                    <!-- Upload Box with Drag-Drop -->
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-prompt">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <h2>{{ translations.upload_title }}</h2>
+                            <p>{{ translations.drag_drop }}</p>
+                            <small>Supported formats: JPG, PNG (Min 300px × 300px)</small>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview Section (Hidden until file selected) -->
+                    <div class="preview-section" id="previewSection" style="display: none;">
+                        <!-- Image Preview -->
+                        <div class="image-preview-card">
+                            <img id="previewImg" alt="Leaf Preview" class="preview-image">
+                        </div>
+
+                        <!-- File Info & Status -->
+                        <div class="file-info-card">
+                            <div class="file-details">
+                                <div class="file-name">
+                                    <i class="bi bi-file-image"></i>
+                                    <span id="fileName">filename.jpg</span>
+                                </div>
+                                <div class="file-size">
+                                    <span id="fileSize">Size: -- KB</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Upload Status -->
+                            <div class="upload-status">
+                                <div id="statusSuccess" class="status-badge success" style="display: none;">
+                                    <i class="bi bi-check-circle-fill"></i> Uploaded
+                                </div>
+                                <div id="statusError" class="status-badge error" style="display: none;">
+                                    <i class="bi bi-exclamation-circle-fill"></i> <span id="errorMsg">Error</span>
+                                </div>
+                            </div>
+
+                            <!-- Remove Button -->
+                            <button type="button" class="btn-remove" id="removeImage">
+                                <i class="bi bi-x-circle"></i> Remove Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Input Options -->
+                    <div class="quick-options" id="quickOptions">
+                        <p class="options-label">{{ translations.get('or_quick_options', 'Or use quick options:') }}</p>
+                        <div class="options-grid">
+                            <label class="option-btn gallery-btn">
+                                <i class="bi bi-images"></i>
+                                <span>{{ translations.get('from_gallery', 'From Gallery') }}</span>
+                                <input type="file" id="galleryInput" accept="image/*" style="display: none;">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Notes Section -->
+                    <div class="notes-section">
+                        <label for="notes" class="section-label">
+                            <i class="bi bi-chat-left-text"></i> {{ translations.get('additional_notes', 'Additional Notes (Optional)') }}
+                        </label>
+                        <textarea id="notes" name="notes" class="form-control" rows="3" 
+                                  placeholder="{{ translations.get('describe_symptoms', 'Describe any symptoms you\'ve noticed...') }}"></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="scan-actions">
+                        <button type="submit" class="btn btn-primary btn-lg btn-analyze" 
+                                id="analyzeBtn" disabled title="Please select an image first">
+                            <i class="bi bi-lightning-fill"></i> {{ translations.upload_button }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tips & Info Sidebar -->
+            <div class="scan-sidebar">
+                <!-- Tips Card -->
+                <div class="info-card tips-card">
+                    <h3>
+                        <i class="bi bi-lightbulb-fill"></i> {{ translations.get('tips_title', 'Tips for Better Results') }}
+                    </h3>
+                    <ul class="tips-list">
+                        <li><strong>{{ translations.get('good_lighting', 'Good Lighting') }}:</strong> {{ translations.get('good_lighting_desc', 'Take photos in natural daylight') }}</li>
+                        <li><strong>{{ translations.get('close_up', 'Close-up') }}:</strong> {{ translations.get('close_up_desc', 'Focus on affected leaf areas') }}</li>
+                        <li><strong>{{ translations.get('clear_image', 'Clear Image') }}:</strong> {{ translations.get('clear_image_desc', 'Ensure the photo is sharp and in focus') }}</li>
+                        <li><strong>{{ translations.get('full_leaf', 'Full Leaf') }}:</strong> {{ translations.get('full_leaf_desc', 'Include the entire leaf in the frame') }}</li>
+                        <li><strong>{{ translations.get('single_focus', 'Single Focus') }}:</strong> {{ translations.get('single_focus_desc', 'Upload one leaf at a time') }}</li>
+                        <li><strong>{{ translations.get('background', 'Background') }}:</strong> {{ translations.get('background_desc', 'Keep background simple and plain') }}</li>
+                    </ul>
+                </div>
+
+                <!-- Recent Scans Card -->
+                <div class="info-card recent-card">
+                    <h3>
+                        <i class="bi bi-clock-history"></i> {{ translations.get('recent_scans', 'Recent Scans') }}
+                    </h3>
+                    <div id="recentScans" class="recent-list">
+                        <p class="text-center text-muted">{{ translations.get('no_scans', 'No recent scans') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Loading Overlay with Spinner -->
+<div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="spinner-container">
+        <div class="spinner"></div>
+        <p class="loading-text">{{ translations.get('analyzing', 'Analyzing your image...') }}</p>
+        <p class="loading-subtext">{{ translations.get('please_wait', 'This may take a few seconds') }}</p>
+    </div>
+</div>
+
+{% endblock %}

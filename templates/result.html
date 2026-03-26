@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Scan Result - FarmMedic{% endblock %}
+
+{% block content %}
+<section class="result-section">
+    <div class="container">
+        <div class="result-header">
+            <h1 class="page-title">
+                <i class="bi bi-check-circle-fill"></i> {{ translations.result_title }}
+            </h1>
+        </div>
+
+        <div class="result-content">
+            <!-- Left: Image and Disease Detection -->
+            <div class="result-image-section">
+                <div class="result-image-card">
+                    <img src="{{ image_path }}" alt="Scanned leaf" class="result-image">
+                    <div class="image-meta">
+                        <p><strong>Scanned:</strong> {{ scan_date }}</p>
+                    </div>
+                </div>
+
+                <!-- Disease Detection Card (Below Image) -->
+                <div class="analysis-card detection-card">
+                    <div class="card-title">
+                        <i class="bi bi-check-circle-fill"></i> Disease Detected
+                    </div>
+                    <div class="disease-name">{{ result.disease_name }}</div>
+                    
+                    <div class="confidence-meter">
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ result.confidence * 100 }}%"></div>
+                        </div>
+                        <p class="confidence-text">
+                            Confidence: <strong>{{ (result.confidence * 100)|round(1) }}%</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Analysis Details -->
+            <div class="result-analysis-section">
+                <!-- Cause Card -->
+                <div class="analysis-card cause-card">
+                    <div class="card-title">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Cause
+                    </div>
+                    <p class="card-content">{{ result.cause }}</p>
+                </div>
+
+                <!-- Solution Card -->
+                <div class="analysis-card solution-card">
+                    <div class="card-title">
+                        <i class="bi bi-check2-circle"></i> Solution
+                    </div>
+                    <p class="card-content">{{ result.solution }}</p>
+                </div>
+
+                <!-- Severity Card -->
+                <div class="analysis-card severity-card">
+                    <div class="card-title">
+                        <i class="bi bi-graph-up"></i> Severity
+                    </div>
+                    <div class="severity-level {{ result.severity|lower }}">
+                        {{ result.severity }}
+                    </div>
+                    <p class="card-content">{{ result.severity_description }}</p>
+                </div>
+
+                <!-- Treatment Card -->
+                <div class="analysis-card treatment-card">
+                    <div class="card-title">
+                        <i class="bi bi-capsule"></i> Recommended Treatment
+                    </div>
+                    <ul class="treatment-list">
+                        {% for treatment in result.treatments %}
+                        <li>{{ treatment }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Prevention Card -->
+                <div class="analysis-card prevention-card">
+                    <div class="card-title">
+                        <i class="bi bi-shield-check"></i> Prevention Tips
+                    </div>
+                    <ul class="prevention-list">
+                        {% for tip in result.prevention_tips %}
+                        <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+            <a href="/scan" class="btn btn-primary btn-lg">
+                <i class="bi bi-camera-fill"></i> Scan Another Leaf
+            </a>
+            <button class="btn btn-secondary btn-lg" id="shareBtn">
+                <i class="bi bi-share"></i> Share Result
+            </button>
+            <button class="btn btn-secondary btn-lg" id="downloadBtn">
+                <i class="bi bi-download"></i> Download Report
+            </button>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
